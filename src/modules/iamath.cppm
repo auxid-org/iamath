@@ -427,6 +427,16 @@ private:
             {2.0f * (xz + wy), 2.0f * (yz - wx), 1.0f - 2.0f * (xx + yy)}};
   }
 
+  /** @brief The rotation as a matrix for points, without a move or a scale. */
+  [[nodiscard]] constexpr auto to_mat4(const quat &q) -> mat4
+  {
+    const mat3 r = to_mat3(q);
+    return {{r.x.x, r.x.y, r.x.z, 0.0f},
+            {r.y.x, r.y.y, r.y.z, 0.0f},
+            {r.z.x, r.z.y, r.z.z, 0.0f},
+            {0.0f, 0.0f, 0.0f, 1.0f}};
+  }
+
   /** @brief Scales first, then rotates, and then moves. @p rotation has length 1. */
   [[nodiscard]] constexpr auto compose(const vec3 &move, const quat &rotation, const vec3 &scale) -> mat4
   {

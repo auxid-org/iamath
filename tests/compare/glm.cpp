@@ -76,6 +76,7 @@ auto main() -> int
     same("rotate", rotate(q, b), gq * gb, 1e-5f);
     same("rotate_then", rotate_then(p, q), gq * gp, 1e-5f);
     same("to_mat3", to_mat3(q), glm::mat3_cast(gq), 1e-5f);
+    same("to_mat4", to_mat4(q), glm::mat4_cast(gq), 1e-5f);
     const glm::quat mixed = glm::slerp(gq, gp, at);
     same("slerp", rotate(slerp(q, p, at), vec3{1.0f, 2.0f, 3.0f}), mixed * glm::vec3(1.0f, 2.0f, 3.0f), 1e-3f);
     const auto again = rotation_of(to_mat3(q));

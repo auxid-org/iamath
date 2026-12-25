@@ -103,6 +103,7 @@ namespace
       const quat around_x = rotation_around(X, Angle::from_degrees(90.0f)).value_or(quat{});
       return check(near(rotate(around_z, X), Y), "a quarter around Z turns X into Y") &&
              check(near(to_mat3(around_z) * X, Y), "the same as a matrix") &&
+             check(near(transform_point(to_mat4(around_z), X), Y), "the same as a matrix for points") &&
              check(near(rotate(rotate_then(around_z, around_x), X), Z), "first around Z, then around X") &&
              check(near(rotate(inverse_rotation(around_z), Y), X), "and back");
     }
