@@ -1,0 +1,148 @@
+{
+  "version": 4,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 28
+  },
+  "include": [
+    "libauxid/CMakePresets.json"
+  ],
+  "configurePresets": [
+    {
+      "name": "iamath-x64-linux",
+      "displayName": "iamath Linux x64 (Clang)",
+      "inherits": "x64-linux",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/libauxid/cmake/toolchains/x64-linux-clang.cmake"
+      }
+    },
+    {
+      "name": "iamath-arm64-linux",
+      "displayName": "iamath Linux ARM64 (Clang Cross)",
+      "inherits": "arm64-linux",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/libauxid/cmake/toolchains/arm64-linux-clang.cmake"
+      }
+    },
+    {
+      "name": "iamath-arm64-linux-native",
+      "displayName": "iamath Linux ARM64 native (Clang)",
+      "inherits": "arm64-linux-native",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/libauxid/cmake/toolchains/arm64-linux-native-clang.cmake"
+      }
+    },
+    {
+      "name": "iamath-arm64-darwin",
+      "displayName": "iamath macOS ARM64 (LLVM Clang)",
+      "inherits": "arm64-darwin",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/libauxid/cmake/toolchains/arm64-darwin-clang.cmake"
+      }
+    },
+    {
+      "name": "iamath-x64-darwin",
+      "displayName": "iamath macOS Intel (LLVM Clang)",
+      "inherits": "x64-darwin",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/libauxid/cmake/toolchains/x64-darwin-clang.cmake"
+      }
+    },
+    {
+      "name": "iamath-x64-windows-clang",
+      "displayName": "iamath Windows x64 (Clang)",
+      "inherits": "x64-windows-clang",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/libauxid/cmake/toolchains/x64-windows-clang.cmake"
+      }
+    },
+    {
+      "name": "iamath-arm64-windows-clang",
+      "displayName": "iamath Windows ARM64 (Clang Cross)",
+      "inherits": "arm64-windows-clang",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/libauxid/cmake/toolchains/arm64-windows-clang.cmake"
+      }
+    },
+    {
+      "name": "iamath-wasm32-emscripten",
+      "displayName": "iamath WebAssembly (Emscripten)",
+      "inherits": "wasm32-emscripten",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/libauxid/cmake/toolchains/wasm32-emscripten-clang.cmake"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "iamath-x64-linux",
+      "configurePreset": "iamath-x64-linux"
+    },
+    {
+      "name": "iamath-arm64-linux",
+      "configurePreset": "iamath-arm64-linux"
+    },
+    {
+      "name": "iamath-arm64-linux-native",
+      "configurePreset": "iamath-arm64-linux-native"
+    },
+    {
+      "name": "iamath-arm64-darwin",
+      "configurePreset": "iamath-arm64-darwin"
+    },
+    {
+      "name": "iamath-x64-windows-clang",
+      "configurePreset": "iamath-x64-windows-clang"
+    },
+    {
+      "name": "iamath-arm64-windows-clang",
+      "configurePreset": "iamath-arm64-windows-clang"
+    },
+    {
+      "name": "iamath-wasm32-emscripten",
+      "configurePreset": "iamath-wasm32-emscripten"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "iamath-x64-linux",
+      "configurePreset": "iamath-x64-linux",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "iamath-arm64-darwin",
+      "configurePreset": "iamath-arm64-darwin",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "iamath-x64-windows-clang",
+      "configurePreset": "iamath-x64-windows-clang",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "iamath-wasm32-emscripten",
+      "configurePreset": "iamath-wasm32-emscripten",
+      "configuration": "Release",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

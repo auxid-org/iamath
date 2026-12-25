@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  # GitHub rarely has a Mac free, so macOS is tested on a Mac of our own.
+  build-linux:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        clang: [21, 23]
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Install Ninja
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+
+      - name: Install Clang ${{ matrix.clang }}
+        run: |
+          wget https://apt.llvm.org/llvm.sh
+          chmod +x llvm.sh
+          sudo ./llvm.sh ${{ matrix.clang }}
+          sudo ln -sf /usr/bin/clang-${{ matrix.clang }}   /usr/bin/clang
+          sudo ln -sf /usr/bin/clang++-${{ matrix.clang }} /usr/bin/clang++
+          clang++ --version
+
+      - name: Configure
+        run: cmake --preset iamath-x64-linux
+
+      - name: Build
+        run: cmake --build --preset iamath-x64-linux --config Release
+
+      - name: Test
+        run: ctest --preset iamath-x64-linux --output-on-failure
+
+  build-windows:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - uses: ilammy/msvc-dev-cmd@v1
+
+      - name: Install LLVM and Ninja
+        run: |
+          choco upgrade llvm ninja -y
+          echo "PATH=C:\Program Files\LLVM\bin;$env:PATH" >> $env:GITHUB_ENV
+
+      - name: Configure
+        run: cmake --preset iamath-x64-windows-clang
+
+      - name: Build
+        run: cmake --build --preset iamath-x64-windows-clang --config Release
+
+      - name: Test
+        run: ctest --test-dir out/build/iamath-x64-windows-clang -C Release --output-on-failure
+
+  build-wasm:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: true
+
+      - name: Install Ninja
+        run: sudo apt-get update && sudo apt-get install -y ninja-build
+
+      - name: Setup Emscripten SDK
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: latest
+          actions-cache-folder: emsdk-cache
+
+      - name: Configure
+        run: emcmake cmake --preset iamath-wasm32-emscripten
+
+      - name: Build
+        run: cmake --build --preset iamath-wasm32-emscripten --config Release
+
+      - name: Test
+        run: ctest --preset iamath-wasm32-emscripten --output-on-failure
