@@ -57,6 +57,13 @@ jobs:
       - name: Test
         run: ctest --preset iamath-x64-linux --output-on-failure
 
+      - name: Use the installed C library with another compiler
+        run: |
+          cmake --install out/build/iamath-x64-linux --config Release --component iamath --prefix "$PWD/out/iamath"
+          cmake -S tests/consumer -B out/consumer -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ "-DCMAKE_PREFIX_PATH=$PWD/out/iamath"
+          cmake --build out/consumer
+          ctest --test-dir out/consumer --output-on-failure
+
   build-windows:
     runs-on: windows-latest
     permissions:
@@ -82,6 +89,13 @@ jobs:
 
       - name: Test
         run: ctest --test-dir out/build/iamath-x64-windows-clang -C Release --output-on-failure
+
+      - name: Use the installed C library with another compiler
+        run: |
+          cmake --install out/build/iamath-x64-windows-clang --config Release --component iamath --prefix "$PWD/out/iamath"
+          cmake -S tests/consumer -B out/consumer -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=cl -DCMAKE_CXX_COMPILER=cl "-DCMAKE_PREFIX_PATH=$PWD/out/iamath"
+          cmake --build out/consumer
+          ctest --test-dir out/consumer --output-on-failure
 
   build-wasm:
     runs-on: ubuntu-latest

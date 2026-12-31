@@ -25,9 +25,17 @@ This is the first version, without a stable API, so pin a commit. Its results ar
 
 ### Linking
 
-iamath is used through C++ modules: `import iamath;`. Link with `iamath`. That takes Clang 21 or newer (22 on Windows), with C++20 or newer. Your program and iamath are built together, so both need the same C++ standard.
+iamath has three interfaces. Which one you use depends on your compiler:
 
-iamath has no headers for other C++ compilers or for C. To use it from there, put the code that needs it into a library of your own with a C API. [Auxid's guide](https://github.com/auxid-org/libauxid/blob/main/docs/C-API.md) shows how.
+| Your compiler | Interface | Link with |
+| --- | --- | --- |
+| Clang 21 or newer (22 on Windows), with C++20 or newer | C++ modules: `import iamath;` | `iamath` |
+| Any other C++ compiler, with C++17 or newer | [iamath.hpp](include/iamath/iamath.hpp), a header-only wrapper in standard C++ | `iamath::iamath` |
+| Any C compiler, with C99 or newer | [iamath.h](include/iamath/iamath.h), a plain C header | `iamath::iamath` |
+
+The modules are the first choice, because [Auxid's validator](https://github.com/auxid-org/auxid-cli) can check the code that uses them. Clang builds them together with your program, so both need the same C++ standard.
+
+The two headers use iamath as a shared library with a C API, so your compiler and C++ standard don't have to match the ones it was built with. Building that library still takes Clang. The C++ wrapper has the names and classes of the modules, and CI tests it with GCC and Microsoft's `cl`. Use either the modules or the wrapper in one file, not both. [C and other compilers](#c-and-other-compilers) shows how to install and use it.
 
 ### A first program
 
@@ -54,6 +62,39 @@ What is different from GLM:
 - **All numbers or none.** `vec3{2.0f}` does not compile, because it would mean something else than in GLM. `filled(2.0f)` is 2, 2, 2.
 
 Everything is right-handed, and a camera looks along -Z. Matrices are stored column by column, and `a * b` does `b` first.
+
+## C and other compilers
+
+[iamath.h](include/iamath/iamath.h) is the same API for C99, in a shared library that works with every C and C++ compiler. [iamath.hpp](include/iamath/iamath.hpp) wraps it for C++17, header-only, with the names and classes of the modules.
+
+```bash
+cmake --install out/build/iamath-x64-linux --config Release --component iamath --prefix <somewhere>
+```
+
+```cmake
+find_package(iamath 0.1 REQUIRED)
+target_link_libraries(my_app PRIVATE iamath::iamath)
+```
+
+```cpp
+#include <iamath/iamath.hpp>
+
+#include <cstdio>
+
+int main()
+{
+  using namespace iamath;
+  const auto camera = perspective(Angle::from_degrees(60.0f), 16.0f / 9.0f, 0.1f, 100.0f, DepthRange::ZeroToOne);
+  const auto view = look_at(vec3{0.0f, 2.0f, 5.0f}, vec3{}, vec3{0.0f, 1.0f, 0.0f});
+  if (!camera || !view)
+    return 1;
+  const auto middle = project_point(*camera * *view, vec3{});
+  if (middle)
+    std::printf("%.2f %.2f\n", middle->x, middle->y); // the point that the camera looks at: 0.00 0.00
+}
+```
+
+Every function of the C API is a call into the shared library, which the compiler can't inline. For millions of small sums, the modules are faster.
 
 ## Building and testing
 
