@@ -202,7 +202,7 @@ namespace iamath
       static_assert(sizeof(To) == sizeof(From) && std::is_trivially_copyable_v<To> &&
                     std::is_trivially_copyable_v<From>);
       To out;
-      std::memcpy(&out, &value, sizeof(To));
+      std::memcpy(static_cast<void *>(&out), &value, sizeof(To));
       return out;
     }
   } // namespace detail
