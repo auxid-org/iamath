@@ -23,6 +23,14 @@ This is the first version, without a stable API, so pin a commit. Its results ar
 
 ## Quick start
 
+### Linking
+
+iamath is used through C++ modules: `import iamath;`. Link with `iamath`. That takes Clang 21 or newer (22 on Windows), with C++20 or newer. Your program and iamath are built together, so both need the same C++ standard.
+
+iamath has no headers for other C++ compilers or for C. To use it from there, put the code that needs it into a library of your own with a C API. [Auxid's guide](https://github.com/auxid-org/libauxid/blob/main/docs/C-API.md) shows how.
+
+### A first program
+
 ```cpp
 import iamath;
 using namespace iamath;
