@@ -25,6 +25,8 @@ auxid_setup_project()
 
 include(cmake/find_deps.cmake)
 
+option(iamath_BUILD_SHARED_C "Build the C API as a shared library, for programs of any compiler" ${iamath_IS_TOP_LEVEL})
+
 add_subdirectory(src)
 
 option(iamath_BUILD_TESTS "Build unit tests" ${iamath_IS_TOP_LEVEL})
