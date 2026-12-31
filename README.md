@@ -90,7 +90,7 @@ int main()
     return 1;
   const auto middle = project_point(*camera * *view, vec3{});
   if (middle)
-    std::printf("%.2f %.2f\n", middle->x, middle->y); // the point that the camera looks at: 0.00 0.00
+    std::printf("%.2f %.2f\n", middle->x, middle->y); // what the camera looks at is in the middle, at 0, 0
 }
 ```
 
